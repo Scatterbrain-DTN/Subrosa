@@ -11,14 +11,16 @@ import androidx.constraintlayout.motion.widget.MotionLayout
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.updateLayoutParams
 
-class NewsPathFlow(context: Context, private val attributeSet: AttributeSet) : MotionLayout(context, attributeSet) {
+class NewsPathFlow(context: Context, attributeSet: AttributeSet) : MotionLayout(context, attributeSet) {
     private val elements = ArrayList<NewsPathElement>()
     var below: Int? = null
     var spacing: Int = 32
     var removeDuration = 256
 
     private fun createElement(name: String, alpha: Float = 1F): NewsPathElement {
-        val path = NewsPathElement(context, attributeSet)
+        // Don't reuse this layout's inflation AttributeSet here: it's the inflater's XML
+        // parser, which is closed once inflation finishes ("Null document" NPE).
+        val path = NewsPathElement(context)
         path.text = name
         path.alpha = alpha
         path.id = View.generateViewId()

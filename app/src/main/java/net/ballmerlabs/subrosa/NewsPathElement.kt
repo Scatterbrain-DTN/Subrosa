@@ -7,7 +7,10 @@ import android.util.AttributeSet
 import android.view.View
 import kotlin.math.max
 
-class NewsPathElement(context: Context, attrs: AttributeSet) : View(context, attrs) {
+class NewsPathElement @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+) : View(context, attrs) {
     var text: String
     val cornerMargin: Float
     private val xpad = max(paddingLeft + paddingRight.toFloat(), 64.toFloat())
