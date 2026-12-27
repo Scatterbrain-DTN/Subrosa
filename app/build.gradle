@@ -2,7 +2,6 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     id 'com.android.application'
-    id 'kotlin-android'
     id "androidx.navigation.safeargs.kotlin"
     id 'com.google.devtools.ksp'
     id 'dagger.hilt.android.plugin'
@@ -16,9 +15,9 @@ android {
     defaultConfig {
         applicationId "net.ballmerlabs.subrosa"
         minSdkVersion 29
-        targetSdkVersion 36
-        compileSdk 36
-        versionCode 20
+        targetSdkVersion 37
+        compileSdk 37
+        versionCode 21
         versionName "1.2.7"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -28,15 +27,15 @@ android {
         }
 
         compileOptions {
-            sourceCompatibility JavaVersion.VERSION_21
-            targetCompatibility JavaVersion.VERSION_21
+            sourceCompatibility JavaVersion.VERSION_25
+            targetCompatibility JavaVersion.VERSION_25
         }
 
         java {
-            sourceCompatibility = JavaVersion.VERSION_21
-            targetCompatibility = JavaVersion.VERSION_21
+            sourceCompatibility = JavaVersion.VERSION_25
+            targetCompatibility = JavaVersion.VERSION_25
             toolchain {
-                languageVersion = JavaLanguageVersion.of(21)
+                languageVersion = JavaLanguageVersion.of(25)
             }
         }
 
@@ -59,8 +58,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
+        sourceCompatibility = JavaVersion.VERSION_25
+        targetCompatibility = JavaVersion.VERSION_25
     }
 
     buildFeatures {
