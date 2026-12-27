@@ -19,7 +19,7 @@ android {
         applicationId = "net.ballmerlabs.subrosa"
         minSdk = 29
         targetSdk = 37
-        versionCode = 21
+        versionCode = 22
         versionName = "1.2.7"
         multiDexEnabled = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
